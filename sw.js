@@ -6,8 +6,8 @@
 //    görüp "Yeni sürüm yüklendi" notunu gösterir (src/uygulama.js).
 // 3) Uydu ve arazi karoları: yalnızca kullanıcının BAKTIĞI karolar, o cihazda, geçici olarak saklanır
 //    (MapTiler Cloud şartları, "End-user Device Caching"). Toplu / önceden indirme YAPILMAZ.
-const SURUM = "2ece4f65bd7d";
-const DOSYALAR = ["./assets/index-BPNIszjL.js","./assets/index-BSHr5LYt.css","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
+const SURUM = "13a8791f3fa4";
+const DOSYALAR = ["./assets/index-BSHr5LYt.css","./assets/index-VyPAGbRC.js","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
 const UYGULAMA = `dodurga-uygulama-${SURUM}`;
 const KARO = 'dodurga-karo-1';
 const KARO_SUNUCULARI = ['api.maptiler.com', 'tiles.maps.eox.at', 's3.amazonaws.com'];
