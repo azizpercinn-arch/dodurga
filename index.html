@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0e1218" />
+    <title>Dodurga 3D İmar Haritası</title>
+    <meta name="description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dodurga 3D İmar Haritası" />
+    <meta property="og:description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita ve satıştaki projeler." />
+    <meta property="og:image" content="https://azizpercinn-arch.github.io/dodurga/og.jpg" />
+    <meta property="og:url" content="https://azizpercinn-arch.github.io/dodurga/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="./assets/index-CcwvI9JA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BaeEb3w-.css">
+  </head>
+  <body>
+    <div id="harita" aria-label="Dodurga 3D harita"></div>
+
+    <header class="ust gizlenir">
+      <div class="baslik">
+        <strong>Dodurga</strong>
+        <span>3D İmar Haritası · Çankaya / Ankara</span>
+      </div>
+      <nav class="dugmeler">
+        <button id="d-projeler" class="dugme vurgulu" aria-expanded="false">★ Projelerimiz</button>
+        <button id="d-tur" class="dugme" title="Otomatik kamera turu (video çekimi için)">▶ Tur</button>
+        <button id="d-lejant" class="dugme" aria-expanded="false" aria-pressed="false" title="İmar renklerini göster ya da gizle">Renkler</button>
+        <button id="d-parselno" class="dugme" aria-pressed="false" title="Ada / parsel numaralarını göster ya da gizle">Parsel no</button>
+        <button id="d-paylas" class="dugme" title="Şu an gördüğünüz görünümün linkini kopyala (müşteriye göndermek için)">🔗<span class="yazi"> Paylaş</span></button>
+        <button id="d-genel" class="dugme" title="Genel görünüme dön">⌂</button>
+        <button id="d-ayar" class="dugme" aria-expanded="false" title="Ayarlar">⚙</button>
+      </nav>
+    </header>
+
+    <aside id="p-projeler" class="panel gizlenir" hidden>
+      <h2>Projelerimiz</h2>
+      <ul id="proje-listesi"></ul>
+    </aside>
+
+    <aside id="p-lejant" class="panel gizlenir" hidden>
+      <h2>Renkler</h2>
+      <ul id="lejant-listesi"></ul>
+    </aside>
+
+    <aside id="p-tur" class="panel gizlenir" hidden>
+      <h2>Tur / video</h2>
+      <div class="ayar-baslik">Rota</div>
+      <div id="tur-rota" class="secenekler"></div>
+      <div class="ayar-baslik">Çerçeve</div>
+      <div id="tur-cerceve" class="secenekler uclu"></div>
+      <div class="ayar-baslik">Hız</div>
+      <div id="tur-hiz" class="secenekler"></div>
+      <div class="ayar-baslik">Işık</div>
+      <div id="tur-isik" class="secenekler uclu"></div>
+      <label class="ayar-satir"><input type="checkbox" id="tur-gizle" checked /> Arayüzü gizle</label>
+      <button id="tur-baslat" class="dugme vurgulu genis">▶ Turu başlat</button>
+      <button id="d-karsilastir" class="ikincil genis">Bugün / Planlanan karşılaştırması</button>
+    </aside>
+
+    <aside id="p-ayar" class="panel gizlenir" hidden>
+      <h2>Ayarlar</h2>
+      <div class="ayar-baslik">Işık</div>
+      <div id="isik-secici" class="secenekler uclu" role="group" aria-label="Işık"></div>
+      <div class="ayar-baslik ayar-ara">Görüntü kalitesi <small id="kalite-durum"></small></div>
+      <div id="kalite-secenekleri" class="secenekler"></div>
+      <p class="ayar-not">Otomatik: cihaz zorlanırsa detay kendiliğinden azalır.</p>
+      <label class="ayar-satir"><input type="checkbox" id="fps-goster" /> FPS göstergesi</label>
+    </aside>
+
+    <section id="kart" class="kart gizlenir" hidden aria-live="polite"></section>
+    <div id="cip" class="cip gizlenir" hidden></div>
+    <div id="uyari" class="uyari gizlenir" hidden></div>
+    <div id="olcer" class="olcer gizlenir" hidden></div>
+
+
+    <div id="karsilastir" class="karsilastir" hidden>
+      <div id="karsilastir-harita" class="karsilastir-harita"></div>
+      <span class="k-etiket k-sol">Bugün</span>
+      <span class="k-etiket k-sag">Planlanan</span>
+      <div id="karsilastir-tutamac" class="k-tutamac" role="slider" aria-label="Bugün / Planlanan" tabindex="0"><i>◂ ▸</i></div>
+      <button id="karsilastir-kapat" class="dugme k-kapat">× Karşılaştırmayı kapat</button>
+    </div>
+    <img id="logo" class="logo" alt="" hidden />
+
+    <button id="tur-durdur" class="dugme tur-durdur" hidden>■ Turu durdur</button>
+
+    <footer class="not">
+      <span>İmar planına göre temsili görünümdür.</span>
+      <small>Kaynak: Çankaya Belediyesi Kent Rehberi</small>
+    </footer>
+
+    <div id="manzara-ortu" class="manzara-ortu" hidden></div>
+    <div id="manzara" class="manzara-ui" hidden>
+      <div class="m-ust"><b class="m-baslik"></b><button class="dugme m-don">← Haritaya dön</button></div>
+      <div class="m-alt">
+        <select class="m-blok" aria-label="Blok"></select>
+        <label class="m-kaydir"><input class="m-kat" type="range" min="1" max="24" step="1" aria-label="Kat" /><span class="m-kat-yazi"></span></label>
+        <div class="m-yonler" role="group" aria-label="Yön"></div>
+      </div>
+    </div>
+
+    <div id="yukleniyor" class="yukleniyor">
+      <div class="halka"></div>
+      <span id="yukleme-metni">Harita yükleniyor…</span>
+      <div class="cubuk"><i></i></div>
+      <b id="yuzde">%0</b>
+    </div>
+  </body>
+</html>
