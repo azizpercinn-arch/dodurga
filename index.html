@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0e1218" />
     <title>Dodurga 3D İmar Haritası</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="simge-192.png" />
+    <link rel="apple-touch-icon" href="simge-180.png" />
     <meta name="description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Dodurga 3D İmar Haritası" />
@@ -12,8 +14,8 @@
     <meta property="og:image" content="https://azizpercinn-arch.github.io/dodurga/og.jpg" />
     <meta property="og:url" content="https://azizpercinn-arch.github.io/dodurga/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-CcwvI9JA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BaeEb3w-.css">
+    <script type="module" crossorigin src="./assets/index-BPNIszjL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSHr5LYt.css">
   </head>
   <body>
     <div id="harita" aria-label="Dodurga 3D harita"></div>
@@ -67,11 +69,21 @@
       <div id="kalite-secenekleri" class="secenekler"></div>
       <p class="ayar-not">Otomatik: cihaz zorlanırsa detay kendiliğinden azalır.</p>
       <label class="ayar-satir"><input type="checkbox" id="fps-goster" /> FPS göstergesi</label>
+      <label class="ayar-satir"><input type="checkbox" id="ofis-modu" /> Ofis modu (sunum ekranı)</label>
+      <p class="ayar-not">Yüksek kalite, tam ekran, sade arayüz; 5 dakika dokunulmazsa tur kendiliğinden başlar.</p>
+      <button id="uygulama-yukle" class="ikincil genis" hidden>⤓ Uygulamayı bu bilgisayara yükle</button>
+      <form id="kurulum-kutusu" class="kurulum" autocomplete="off">
+        <input id="kurulum-kodu" type="text" placeholder="Kurulum kodu" aria-label="Kurulum kodu" spellcheck="false" />
+        <button class="ikincil" type="submit">Onayla</button>
+      </form>
     </aside>
 
     <section id="kart" class="kart gizlenir" hidden aria-live="polite"></section>
     <div id="cip" class="cip gizlenir" hidden></div>
+    <div id="surum-notu" class="surum-notu" hidden aria-live="polite"></div>
     <div id="uyari" class="uyari gizlenir" hidden></div>
+    <div id="gpu-uyari" class="gpu-uyari" hidden role="alert"></div>
+    <div id="izin-yok" class="izin-yok" hidden role="alert"></div>
     <div id="olcer" class="olcer gizlenir" hidden></div>
 
 
