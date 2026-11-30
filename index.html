@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#0e1218" />
+    <meta name="theme-color" content="#1c1d3c" />
     <title>Dodurga 3D İmar Haritası</title>
     <link rel="icon" type="image/png" sizes="192x192" href="simge-192.png" />
     <link rel="apple-touch-icon" href="simge-180.png" />
@@ -14,25 +14,25 @@
     <meta property="og:image" content="https://azizpercinn-arch.github.io/dodurga/og.jpg" />
     <meta property="og:url" content="https://azizpercinn-arch.github.io/dodurga/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-VyPAGbRC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BSHr5LYt.css">
+    <script type="module" crossorigin src="./assets/index-BIz3uprQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzncjXcO.css">
   </head>
   <body>
     <div id="harita" aria-label="Dodurga 3D harita"></div>
 
     <header class="ust gizlenir">
       <div class="baslik">
-        <strong>Dodurga</strong>
-        <span>3D İmar Haritası · Çankaya / Ankara</span>
+        <img class="marka" src="logo.png" alt="NPrime" onerror="this.remove()" />
+        <div class="yer"><strong>Dodurga</strong><span>Çankaya, Ankara</span></div>
       </div>
       <nav class="dugmeler">
-        <button id="d-projeler" class="dugme vurgulu" aria-expanded="false">★ Projelerimiz</button>
-        <button id="d-tur" class="dugme" title="Otomatik kamera turu (video çekimi için)">▶ Tur</button>
+        <button id="d-projeler" class="dugme vurgulu" aria-expanded="false">Projelerimiz</button>
+        <button id="d-tur" class="dugme" title="Otomatik kamera turu (video çekimi için)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l8.500-5.500z" fill="currentColor"/></svg>Tur</button>
         <button id="d-lejant" class="dugme" aria-expanded="false" aria-pressed="false" title="İmar renklerini göster ya da gizle">Renkler</button>
         <button id="d-parselno" class="dugme" aria-pressed="false" title="Ada / parsel numaralarını göster ya da gizle">Parsel no</button>
-        <button id="d-paylas" class="dugme" title="Şu an gördüğünüz görünümün linkini kopyala (müşteriye göndermek için)">🔗<span class="yazi"> Paylaş</span></button>
-        <button id="d-genel" class="dugme" title="Genel görünüme dön">⌂</button>
-        <button id="d-ayar" class="dugme" aria-expanded="false" title="Ayarlar">⚙</button>
+        <button id="d-paylas" class="dugme" title="Şu an gördüğünüz görünümün linkini kopyala (müşteriye göndermek için)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="3.500" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="12.500" r="2"/><path d="M5.800 7 10.200 4.500M5.800 9l4.400 2.500"/></svg><span class="yazi">Paylaş</span></button>
+        <button id="d-genel" class="dugme" title="Genel görünüme dön" aria-label="Genel görünüm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 7.500 8 3l5.500 4.500V13H10V9.500H6V13H2.500z"/></svg></button>
+        <button id="d-ayar" class="dugme" aria-expanded="false" title="Ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4.500h6.500M12.500 4.500H14M2 11.500h1.500M7.500 11.500H14"/><circle cx="10.500" cy="4.500" r="1.800"/><circle cx="5.500" cy="11.500" r="1.800"/></svg></button>
       </nav>
     </header>
 
@@ -47,7 +47,7 @@
     </aside>
 
     <aside id="p-tur" class="panel gizlenir" hidden>
-      <h2>Tur / video</h2>
+      <h2>Tur ve video</h2>
       <div class="ayar-baslik">Rota</div>
       <div id="tur-rota" class="secenekler"></div>
       <div class="ayar-baslik">Çerçeve</div>
@@ -57,8 +57,8 @@
       <div class="ayar-baslik">Işık</div>
       <div id="tur-isik" class="secenekler uclu"></div>
       <label class="ayar-satir"><input type="checkbox" id="tur-gizle" checked /> Arayüzü gizle</label>
-      <button id="tur-baslat" class="dugme vurgulu genis">▶ Turu başlat</button>
-      <button id="d-karsilastir" class="ikincil genis">Bugün / Planlanan karşılaştırması</button>
+      <button id="tur-baslat" class="dugme birincil genis">Turu başlat</button>
+      <button id="d-karsilastir" class="ikincil genis">Bugün ile planlananı karşılaştır</button>
     </aside>
 
     <aside id="p-ayar" class="panel gizlenir" hidden>
@@ -71,7 +71,7 @@
       <label class="ayar-satir"><input type="checkbox" id="fps-goster" /> FPS göstergesi</label>
       <label class="ayar-satir"><input type="checkbox" id="ofis-modu" /> Ofis modu (sunum ekranı)</label>
       <p class="ayar-not">Yüksek kalite, tam ekran, sade arayüz; 5 dakika dokunulmazsa tur kendiliğinden başlar.</p>
-      <button id="uygulama-yukle" class="ikincil genis" hidden>⤓ Uygulamayı bu bilgisayara yükle</button>
+      <button id="uygulama-yukle" class="ikincil genis" hidden>Uygulamayı bu bilgisayara yükle</button>
       <form id="kurulum-kutusu" class="kurulum" autocomplete="off">
         <input id="kurulum-kodu" type="text" placeholder="Kurulum kodu" aria-label="Kurulum kodu" spellcheck="false" />
         <button class="ikincil" type="submit">Onayla</button>
@@ -92,11 +92,11 @@
       <span class="k-etiket k-sol">Bugün</span>
       <span class="k-etiket k-sag">Planlanan</span>
       <div id="karsilastir-tutamac" class="k-tutamac" role="slider" aria-label="Bugün / Planlanan" tabindex="0"><i>◂ ▸</i></div>
-      <button id="karsilastir-kapat" class="dugme k-kapat">× Karşılaştırmayı kapat</button>
+      <button id="karsilastir-kapat" class="dugme k-kapat">Karşılaştırmayı kapat</button>
     </div>
     <img id="logo" class="logo" alt="" hidden />
 
-    <button id="tur-durdur" class="dugme tur-durdur" hidden>■ Turu durdur</button>
+    <button id="tur-durdur" class="dugme tur-durdur" hidden>Turu durdur</button>
 
     <footer class="not">
       <span>İmar planına göre temsili görünümdür.</span>
@@ -105,7 +105,7 @@
 
     <div id="manzara-ortu" class="manzara-ortu" hidden></div>
     <div id="manzara" class="manzara-ui" hidden>
-      <div class="m-ust"><b class="m-baslik"></b><button class="dugme m-don">← Haritaya dön</button></div>
+      <div class="m-ust"><b class="m-baslik"></b><button class="dugme m-don">Haritaya dön</button></div>
       <div class="m-alt">
         <select class="m-blok" aria-label="Blok"></select>
         <label class="m-kaydir"><input class="m-kat" type="range" min="1" max="24" step="1" aria-label="Kat" /><span class="m-kat-yazi"></span></label>
@@ -114,7 +114,7 @@
     </div>
 
     <div id="yukleniyor" class="yukleniyor">
-      <div class="halka"></div>
+      <img class="y-logo" src="logo.png" alt="NPrime" onerror="this.remove()" />
       <span id="yukleme-metni">Harita yükleniyor…</span>
       <div class="cubuk"><i></i></div>
       <b id="yuzde">%0</b>
