@@ -4,29 +4,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#1c1d3c" />
-    <title>Dodurga 3D İmar Haritası</title>
+    <title>Dodurga 3D İmar Haritası | NPrime Gayrimenkul</title>
     <link rel="icon" type="image/png" sizes="192x192" href="simge-192.png" />
     <link rel="apple-touch-icon" href="simge-180.png" />
-    <meta name="description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita." />
+    <meta name="description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita ve satıştaki projeler. Bilgi: NPrime Gayrimenkul, 0553 523 83 35." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dodurga 3D İmar Haritası" />
-    <meta property="og:description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita ve satıştaki projeler." />
+    <meta property="og:site_name" content="NPrime Gayrimenkul" />
+    <meta property="og:title" content="Dodurga 3D İmar Haritası | NPrime Gayrimenkul" />
+    <meta property="og:description" content="Ankara Çankaya Dodurga: imar planına göre temsili 3D harita ve satıştaki projeler. Bilgi: NPrime Gayrimenkul, 0553 523 83 35." />
     <meta property="og:image" content="https://azizpercinn-arch.github.io/dodurga/og.jpg" />
     <meta property="og:url" content="https://azizpercinn-arch.github.io/dodurga/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-2X8YYUWA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-p191VW1d.css">
+    <script type="module" crossorigin src="./assets/index-BERli7E0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BBapLQQk.css">
   </head>
   <body>
     <div id="harita" aria-label="Dodurga 3D harita"></div>
 
     <header class="ust gizlenir">
       <div class="baslik">
-        <img class="marka" src="logo.png" alt="NPrime" onerror="this.remove()" />
+        <button id="marka-ac" class="marka-dugme" type="button" aria-label="NPrime iletişim bilgileri"><img class="marka" src="logo.png" alt="NPrime" onerror="this.parentNode.remove()" /></button>
         <div class="yer"><strong>Dodurga</strong><span>Çankaya, Ankara</span></div>
       </div>
       <nav class="dugmeler">
         <button id="d-projeler" class="dugme vurgulu" aria-expanded="false">Projelerimiz</button>
+        <button id="d-sss" class="dugme" aria-expanded="false">Sorular</button>
         <button id="d-tur" class="dugme" title="Otomatik kamera turu (video çekimi için)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l8.500-5.500z" fill="currentColor"/></svg>Tur</button>
         <button id="d-lejant" class="dugme" aria-expanded="false" aria-pressed="false" title="İmar renklerini göster ya da gizle">Renkler</button>
         <button id="d-parselno" class="dugme" aria-pressed="false" title="Ada / parsel numaralarını göster ya da gizle">Parsel no</button>
@@ -39,6 +41,18 @@
     <aside id="p-projeler" class="panel gizlenir" hidden>
       <h2>Projelerimiz</h2>
       <ul id="proje-listesi"></ul>
+    </aside>
+
+    <aside id="p-sss" class="panel gizlenir" hidden>
+      <h2>Sık sorulanlar</h2>
+      <p class="sss-not">Bir soruya dokunun; cevabını WhatsApp'tan NPrime verir.</p>
+      <div id="sss-listesi"></div>
+      <form id="sss-form" class="sss-form" autocomplete="off" novalidate>
+        <label for="sss-girdi">Sorunuz listede yoksa yazın</label>
+        <input id="sss-girdi" type="text" placeholder="Parsel 29956/4 için metroya uzaklık nedir?" />
+        <p id="sss-uyari" class="sss-uyari" hidden>Önce sorunuzu yazın.</p>
+        <button type="submit" class="wa">WhatsApp'tan gönderin</button>
+      </form>
     </aside>
 
     <aside id="p-lejant" class="panel gizlenir" hidden>
@@ -94,7 +108,7 @@
       <div id="karsilastir-tutamac" class="k-tutamac" role="slider" aria-label="Bugün / Planlanan" tabindex="0"><i>◂ ▸</i></div>
       <button id="karsilastir-kapat" class="dugme k-kapat">Karşılaştırmayı kapat</button>
     </div>
-    <img id="logo" class="logo" alt="" hidden />
+    <div id="logo" class="logo" hidden><img alt="NPrime" /><span class="logo-tel">0553 523 83 35</span></div>
 
     <button id="tur-durdur" class="dugme tur-durdur" hidden>Turu durdur</button>
 
