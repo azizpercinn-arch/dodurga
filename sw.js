@@ -4,10 +4,11 @@
 //    ağa gidilmeden buradan sunulur (internet yavaşken ya da yokken de açılır).
 // 2) Yeni sürüm: sw.js değişince tarayıcı yenisini arka planda kurar, eskisinin yerine geçirir; sayfa bunu
 //    görüp "Yeni sürüm yüklendi" notunu gösterir (src/uygulama.js).
+//    Anlatım sesleri (ses/) bu listeye girmez ve buradan sunulmaz.
 // 3) Uydu ve arazi karoları: yalnızca kullanıcının BAKTIĞI karolar, o cihazda, geçici olarak saklanır
 //    (MapTiler Cloud şartları, "End-user Device Caching"). Toplu / önceden indirme YAPILMAZ.
-const SURUM = "9f92d6d66af3";
-const DOSYALAR = ["./assets/index-DB2cr13z.css","./assets/index-eFwvyfiK.js","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/red-hat-display-latin-ext-wght-normal-Do32GAgg.woff2","./assets/red-hat-display-latin-wght-normal-BX-N26TK.woff2","./assets/red-hat-text-latin-ext-wght-normal-BYbCslLJ.woff2","./assets/red-hat-text-latin-wght-normal-ZHr5wXre.woff2","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
+const SURUM = "ba3a0abf0ea0";
+const DOSYALAR = ["./assets/index-CSZgjOfG.css","./assets/index-D3wIOLOg.js","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/red-hat-display-latin-ext-wght-normal-Do32GAgg.woff2","./assets/red-hat-display-latin-wght-normal-BX-N26TK.woff2","./assets/red-hat-text-latin-ext-wght-normal-BYbCslLJ.woff2","./assets/red-hat-text-latin-wght-normal-ZHr5wXre.woff2","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
 const UYGULAMA = `dodurga-uygulama-${SURUM}`;
 const KARO = 'dodurga-karo-1';
 const KARO_SUNUCULARI = ['api.maptiler.com', 'tiles.maps.eox.at', 's3.amazonaws.com'];
@@ -108,7 +109,10 @@ self.addEventListener('fetch', (olay) => {
   if (istek.method !== 'GET') return;
   const adres = new URL(istek.url);
   if (adres.origin === self.location.origin) {
-    if (!adres.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+    const kapsam = new URL(self.registration.scope).pathname;
+    if (!adres.pathname.startsWith(kapsam)) return;
+    // anlatım sesleri: service worker karışmaz (Safari aralık isteği / 206); tarayıcı doğrudan ağdan alır
+    if (adres.pathname.startsWith(`${kapsam}ses/`)) return;
     olay.respondWith(uygulamaYaniti(olay));
   } else if (KARO_SUNUCULARI.includes(adres.hostname)) {
     olay.respondWith(karoYaniti(olay));
