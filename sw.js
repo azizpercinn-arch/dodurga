@@ -7,8 +7,8 @@
 //    Anlatım sesleri (ses/) bu listeye girmez ve buradan sunulmaz.
 // 3) Uydu ve arazi karoları: yalnızca kullanıcının BAKTIĞI karolar, o cihazda, geçici olarak saklanır
 //    (MapTiler Cloud şartları, "End-user Device Caching"). Toplu / önceden indirme YAPILMAZ.
-const SURUM = "ba3a0abf0ea0";
-const DOSYALAR = ["./assets/index-CSZgjOfG.css","./assets/index-D3wIOLOg.js","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/red-hat-display-latin-ext-wght-normal-Do32GAgg.woff2","./assets/red-hat-display-latin-wght-normal-BX-N26TK.woff2","./assets/red-hat-text-latin-ext-wght-normal-BYbCslLJ.woff2","./assets/red-hat-text-latin-wght-normal-ZHr5wXre.woff2","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
+const SURUM = "c8a0c8f41b27";
+const DOSYALAR = ["./assets/index-CsNYo-EO.css","./assets/index-DRKMm450.js","./assets/maplibre-gl-worker-B9FtPRkf.mjs","./assets/red-hat-display-latin-ext-wght-normal-Do32GAgg.woff2","./assets/red-hat-display-latin-wght-normal-BX-N26TK.woff2","./assets/red-hat-text-latin-ext-wght-normal-BYbCslLJ.woff2","./assets/red-hat-text-latin-wght-normal-ZHr5wXre.woff2","./assets/yukleyici-D0ChwtNv.js","./fontlar/Open Sans Semibold/0-255.pbf","./fontlar/Open Sans Semibold/256-511.pbf","./fontlar/Open Sans Semibold/8192-8447.pbf","./index.html","./logo.png","./manifest.webmanifest","./og.jpg","./p/29787-5.html","./p/29956-4.html","./simge-180.png","./simge-192.png","./simge-512.png","./simge-maskeli-512.png","./veri/harita.json","./veri/sahne.bin","./veri/zemin.geojson"];
 const UYGULAMA = `dodurga-uygulama-${SURUM}`;
 const KARO = 'dodurga-karo-1';
 const KARO_SUNUCULARI = ['api.maptiler.com', 'tiles.maps.eox.at', 's3.amazonaws.com'];
